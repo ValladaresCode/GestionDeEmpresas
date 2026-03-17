@@ -1,0 +1,229 @@
+{
+	"info": {
+		"name": "Gestor Empresas API - MVP",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3006/coperex/api/v1"
+		},
+		{
+			"key": "userToken",
+			"value": "pega_aqui_tu_jwt"
+		},
+		{
+			"key": "empresaId",
+			"value": ""
+		}
+	],
+	"item": [
+		{
+			"name": "Health",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3006/health",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3006",
+					"path": ["health"]
+				}
+			}
+		},
+		{
+			"name": "Registrar empresa",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{userToken}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{ "key": "nombreEmpresa", "value": "Corporacion Ejemplo, S.A.", "type": "text" },
+						{ "key": "nombreComercial", "value": "Ejemplo", "type": "text" },
+						{ "key": "nit", "value": "1234567-8", "type": "text" },
+						{ "key": "categoriaEmpresa", "value": "Exportacion", "type": "text" },
+						{ "key": "nivelImpacto", "value": "alto", "type": "text" },
+						{ "key": "aniosTrayectoria", "value": "12", "type": "text" },
+						{ "key": "sector", "value": "Alimentos", "type": "text" },
+						{ "key": "correo", "value": "contacto@ejemplo.com", "type": "text" },
+						{ "key": "telefono", "value": "5555-5555", "type": "text" },
+						{ "key": "nombreContacto", "value": "Maria Lopez", "type": "text" },
+						{ "key": "direccion", "value": "Zona 10, Ciudad de Guatemala", "type": "text" }
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/companies",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies"]
+				}
+			}
+		},
+		{
+			"name": "Listar empresas (completo)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{userToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/companies",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies"]
+				}
+			}
+		},
+		{
+			"name": "Filtrar empresas por categoria",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{userToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/companies/filtro/categoria/Exportacion",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies", "filtro", "categoria", "Exportacion"]
+				}
+			}
+		},
+		{
+			"name": "Filtrar empresas por anios",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{userToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/companies/filtro/anios/12",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies", "filtro", "anios", "12"]
+				}
+			}
+		},
+		{
+			"name": "Filtrar empresas por rango de anios",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{userToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/companies/filtro/rango-anios/5/15",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies", "filtro", "rango-anios", "5", "15"]
+				}
+			}
+		},
+		{
+			"name": "Ordenar empresas A-Z",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{userToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/companies/orden/az",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies", "orden", "az"]
+				}
+			}
+		},
+		{
+			"name": "Ordenar empresas Z-A",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{userToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/companies/orden/za",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies", "orden", "za"]
+				}
+			}
+		},
+		{
+			"name": "Obtener empresa por id",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{userToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/companies/{{empresaId}}",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies", "{{empresaId}}"]
+				}
+			}
+		},
+		{
+			"name": "Actualizar empresa",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{userToken}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{ "key": "nivelImpacto", "value": "medio", "type": "text" },
+						{ "key": "aniosTrayectoria", "value": "13", "type": "text" }
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/companies/{{empresaId}}",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies", "{{empresaId}}"]
+				}
+			}
+		},
+		{
+			"name": "Exportar Excel",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{userToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/companies/export/excel",
+					"host": ["{{baseUrl}}"],
+					"path": ["companies", "export", "excel"]
+				}
+			}
+		}
+	]
+}

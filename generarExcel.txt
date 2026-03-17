@@ -1,0 +1,14 @@
+Como se genera el Excel
+
+1. Abrir la request Exportar Excel en Postman.
+2. Verificar que el metodo sea GET.
+3. Enviar el token en Authorization con Bearer Token.
+4. Usar la opcion Send and Download.
+5. Elegir la ruta donde se desea guardar el archivo.
+6. Guardar el archivo con extension .xlsx, por ejemplo: reporte-empresas.xlsx.
+
+Endpoint:
+http://localhost:3006/coperex/api/v1/companies/export/excel
+
+Opcional desde terminal PowerShell:
+Invoke-WebRequest -Uri "http://localhost:3006/coperex/api/v1/companies/export/excel" -Headers @{ Authorization = "Bearer TU_TOKEN" } -OutFile ".\reporte-empresas.xlsx"
